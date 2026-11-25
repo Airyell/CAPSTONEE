@@ -416,3 +416,110 @@ C:\StudentRecords\<College>\<ID>_<Name>\
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
  * Running on http://127.0.0.1:5000
 Press CTRL+C to quit
+============================================================
+       REGISSCAN SCANNER SERVICE
+============================================================
+
+Server:
+http://127.0.0.1:5000
+
+Scanner discovery:
+GET /scanners
+
+Scan:
+POST /scan
+
+Store a scan in the student's folder:
+POST /store-scan
+
+Documents are stored ONLY in:
+C:\StudentRecords\<College>\<ID>_<Name>\
+
+============================================================
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [12/Nov/2026 10:12:10] "OPTIONS /store-scan HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 10:12:10] "POST /store-scan HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 10:44:51] "OPTIONS /store-scan HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 10:44:51] "POST /store-scan HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 10:56:33] "OPTIONS /store-scan HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 10:56:33] "POST /store-scan HTTP/1.1" 200 -
+============================================================
+       REGISSCAN SCANNER SERVICE
+============================================================
+
+Server:
+http://127.0.0.1:5000
+
+Scanner discovery:
+GET /scanners
+
+Scan:
+POST /scan
+
+Store a scan in the student's folder:
+POST /store-scan
+
+Documents are stored ONLY in:
+C:\StudentRecords\<College>\<ID>_<Name>\
+
+============================================================
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+============================================================
+       REGISSCAN SCANNER SERVICE
+============================================================
+
+Server:
+http://127.0.0.1:5000
+
+Scanner discovery:
+GET /scanners
+
+Scan:
+POST /scan
+
+Store a scan in the student's folder:
+POST /store-scan
+
+Documents are stored ONLY in:
+C:\StudentRecords\<College>\<ID>_<Name>\
+
+============================================================
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+^C============================================================
+       REGISSCAN SCANNER SERVICE
+============================================================
+
+Server:
+http://127.0.0.1:5000
+
+Scanner discovery:
+GET /scanners
+
+Scan:
+POST /scan
+
+Store a scan in the student's folder:
+POST /store-scan
+
+Documents are stored ONLY in:
+C:\StudentRecords\<College>\<ID>_<Name>\
+
+============================================================
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [25/Nov/2026 19:11:50] "GET /scanners HTTP/1.1" 200 -

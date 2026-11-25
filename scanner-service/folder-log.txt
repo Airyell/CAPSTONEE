@@ -303,3 +303,39 @@ Waiting for requests from the app...
 Layout: C:\StudentRecords\<College>\<ID>_<Name>\<document_type>
 Old folders will be moved from: C:\Users\USER\Documents\student
 Waiting for requests from the app...
+Student folder server v6 running at http://127.0.0.1:3001
+Layout: C:\StudentRecords\<College>\<ID>_<Name>\<document_type>
+Old folders will be moved from: C:\Users\USER\Documents\student
+Waiting for requests from the app...
+[10:13:59 AM] OPTIONS /sync-folders
+[10:14:00 AM] POST /sync-folders
+  syncing 5 student(s) into C:\StudentRecords
+  sync done: 0 created, 0 moved/renamed, 5 existing, 0 skipped, 0 failed, 0 paths to save
+[10:36:22 AM] OPTIONS /sync-folders
+[10:36:22 AM] POST /sync-folders
+  syncing 5 student(s) into C:\StudentRecords
+  sync done: 0 created, 0 moved/renamed, 5 existing, 0 skipped, 0 failed, 0 paths to save
+[10:44:54 AM] OPTIONS /sync-folders
+[10:44:54 AM] POST /sync-folders
+  syncing 5 student(s) into C:\StudentRecords
+  sync done: 0 created, 0 moved/renamed, 5 existing, 0 skipped, 0 failed, 0 paths to save
+[10:47:46 AM] OPTIONS /sync-folders
+[10:47:46 AM] POST /sync-folders
+  syncing 5 student(s) into C:\StudentRecords
+  sync done: 0 created, 0 moved/renamed, 5 existing, 0 skipped, 0 failed, 0 paths to save
+[10:56:40 AM] OPTIONS /sync-folders
+[10:56:40 AM] POST /sync-folders
+  syncing 5 student(s) into C:\StudentRecords
+  sync done: 0 created, 0 moved/renamed, 5 existing, 0 skipped, 0 failed, 0 paths to save
+^CStudent folder server v6 running at http://127.0.0.1:3001
+Layout: C:\StudentRecords\<College>\<ID>_<Name>\<document_type>
+Old folders will be moved from: C:\Users\USER\Documents\student
+Waiting for requests from the app...
+Student folder server v6 running at http://127.0.0.1:3001
+Layout: C:\StudentRecords\<College>\<ID>_<Name>\<document_type>
+Old folders will be moved from: C:\Users\USER\Documents\student
+Waiting for requests from the app...
+^CStudent folder server v6 running at http://127.0.0.1:3001
+Layout: C:\StudentRecords\<College>\<ID>_<Name>\<document_type>
+Old folders will be moved from: C:\Users\USER\Documents\student
+Waiting for requests from the app...

@@ -352,7 +352,7 @@ export default function Login({ onLogin, onStudentAccess }) {
               <div className="login-input-wrapper">
                 <input
                   type="text"
-                  placeholder="Username"
+                  placeholder="UserID / ID Number e.g 202600001"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="login-input"
