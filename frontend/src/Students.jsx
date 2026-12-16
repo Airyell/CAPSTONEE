@@ -5,6 +5,7 @@ import { useAuth } from "./AuthContext"; // RBAC
 import { PERMISSIONS } from "./rbac"; // RBAC
 import { logActivity } from "./activityLog"; // ADDED
 import { friendlyError } from "./friendlyError"; // ADDED (safe errors)
+import { getCompletion } from "./credentialStatus"; // ADDED (completion)
 
 const yearLevels = ["1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year"];
 const statuses = ["Active", "LOA", "Inactive", "Graduated"];
@@ -158,6 +159,7 @@ export default function Students({ onViewStudent }) {
   const { can } = useAuth();
 
   const [students, setStudents] = useState([]);
+  const [docsByStudent, setDocsByStudent] = useState({}); // ADDED (completion): document names on file per student
   const [departments, setDepartments] = useState([]);
   const [coursesByDept, setCoursesByDept] = useState({});
 
@@ -297,6 +299,32 @@ export default function Students({ onViewStudent }) {
       );
     }
 
+    // ADDED (completion): which credentials each student has on file
+    // Files uploaded under a group (e.g. Grades) count as the group itself
+    const { data: groupRows } = await supabase
+      .from("tbl_documents")
+      .select("document_id, document_name")
+      .eq("is_group", true);
+
+    const groupName = {};
+    (groupRows || []).forEach((g) => {
+      groupName[g.document_id] = g.document_name;
+    });
+
+    const { data: docRows } = await supabase
+      .from("tbl_student_documents")
+      .select("student_id, tbl_documents ( document_name, parent_id )");
+
+    const groupedDocs = {};
+    (docRows || []).forEach((d) => {
+      const key = String(d.student_id);
+      if (!groupedDocs[key]) groupedDocs[key] = [];
+      groupedDocs[key].push(
+        groupName[d.tbl_documents?.parent_id] || d.tbl_documents?.document_name
+      );
+    });
+    setDocsByStudent(groupedDocs);
+
     if (showSpinner) {
       setLoading(false);
     }
@@ -399,6 +427,18 @@ export default function Students({ onViewStudent }) {
           event: "*",
           schema: "public",
           table: "tbl_student",
+        },
+        () => {
+          fetchStudents(false);
+        }
+      )
+      // ADDED (completion): refresh the Completion column when a document is saved or removed
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "tbl_student_documents",
         },
         () => {
           fetchStudents(false);
@@ -700,6 +740,7 @@ export default function Students({ onViewStudent }) {
               <th className="students-th">Course</th>
               <th className="students-th">Year Level</th>
               <th className="students-th">Status</th>
+              <th className="students-th">Completion</th> {/* ADDED (completion) */}
               <th className="students-th">Record</th>
             </tr>
           </thead>
@@ -707,13 +748,13 @@ export default function Students({ onViewStudent }) {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={7} className="students-empty">
+                <td colSpan={8} className="students-empty"> {/* CHANGED (completion): 7 -> 8 */}
                   Loading students...
                 </td>
               </tr>
             ) : paginated.length === 0 ? (
               <tr>
-                <td colSpan={7} className="students-empty">
+                <td colSpan={8} className="students-empty"> {/* CHANGED (completion): 7 -> 8 */}
                   No students found.
                 </td>
               </tr>
@@ -733,6 +774,29 @@ export default function Students({ onViewStudent }) {
 
                   <td className="students-td">
                     <span className={statusClass(s.status)}>{s.status}</span>
+                  </td>
+
+                  {/* ADDED (completion) */}
+                  <td className="students-td">
+                    {(() => {
+                      const c = getCompletion(docsByStudent[String(s.id)]);
+                      return (
+                        <span
+                          className={
+                            c.complete
+                              ? "status-badge status-active completion-badge"
+                              : "status-badge status-inactive completion-badge"
+                          }
+                          title={
+                            c.complete
+                              ? "All required credentials are on file"
+                              : `Missing: ${c.missing.join(", ")}`
+                          }
+                        >
+                          {c.complete ? "Complete" : "Incomplete"} ({c.done}/{c.total})
+                        </span>
+                      );
+                    })()}
                   </td>
 
                   <td className="students-td">
